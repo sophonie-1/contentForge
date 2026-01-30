@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ContentForge - Unified AI Content Workspace</title>
+    <meta name="description" content="Stop juggling AI tools. Create content at the speed of thought with 15+ frontier models, 220+ templates, and smart editing tools in one workspace.">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Chart.js for analytics -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'sans': ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            200: '#bae6fd',
+                            300: '#7dd3fc',
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                        },
+                        secondary: {
+                            50: '#fefce8',
+                            100: '#fef9c3',
+                            200: '#fef08a',
+                            300: '#fde047',
+                            400: '#facc15',
+                            500: '#eab308',
+                            600: '#ca8a04',
+                            700: '#a16207',
+                            800: '#854d0e',
+                            900: '#713f12',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        .gradient-text {
+            background: linear-gradient(135deg, #0ea5e9, #eab308);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hero-gradient {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .feature-icon {
+            background: linear-gradient(135deg, #0ea5e9, #eab308);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .typing-animation {
+            border-right: 2px solid #0ea5e9;
+            animation: blink 1s infinite;
+        }
+        
+        @keyframes blink {
+            0%, 50% { border-color: #0ea5e9; }
+            51%, 100% { border-color: transparent; }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm border-b border-gray-200 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <h1 class="text-2xl font-bold gradient-text">ContentForge</h1>
+                    </div>
+                </div>
+                
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="#features" class="text-gray-700 hover:text-primary-600 px-3 py-2 text-sm font-medium transition-colors">Features</a>
+                        <a href="#templates" class="text-gray-700 hover:text-primary-600 px-3 py-2 text-sm font-medium transition-colors">Templates</a>
+                        <a href="#integrations" class="text-gray-700 hover:text-primary-600 px-3 py-2 text-sm font-medium transition-colors">Integrations</a>
+                        <a href="#pricing" class="text-gray-700 hover:text-primary-600 px-3 py-2 text-sm font-medium transition-colors">Pricing</a>
+                        <a href="#testimonials" class="text-gray-700 hover:text-primary-600 px-3 py-2 text-sm font-medium transition-colors">Testimonials</a>
+                        <a href="#security" class="text-gray-700 hover:text-primary-600 px-3 py-2 text-sm font-medium transition-colors">Security</a>
+                    </div>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    <button class="text-gray-700 hover:text-primary-600 px-3 py-2 text-sm font-medium transition-colors">Sign In</button>
+                    <button class="bg-primary-600 hover:bg-primary-700 text-white px-6 py-2 rounded-lg text-sm font-medium transition-colors">Start Free Trial</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-gradient text-white relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="space-y-8">
+                    <div class="space-y-4">
+                        <h1 class="text-5xl lg:text-6xl font-bold leading-tight">
+                            Stop Juggling AI Tools.
+                            <span class="text-secondary-400">Start Creating</span> at the Speed of Thought.
+                        </h1>
+                        <p class="text-xl text-gray-300 leading-relaxed">
+                            ContentForge brings 15+ frontier language models, 220+ battle-tested templates, and powerful editing tools into one unified workspace. No more platform-hopping—just seamless content creation.
+                        </p>
+                    </div>
+                    
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <button class="bg-secondary-500 hover:bg-secondary-600 text-gray-900 px-8 py-4 rounded-lg font-semibold text-lg transition-colors flex items-center justify-center">
+                            <i class="fas fa-rocket mr-2"></i>
+                            Start Free Trial
+                        </button>
+                        <button class="border-2 border-white text-white hover:bg-white hover:text-gray-900 px-8 py-4 rounded-lg font-semibold text-lg transition-colors flex items-center justify-center">
+                            <i class="fas fa-play mr-2"></i>
+                            Watch Demo
+                        </button>
+                    </div>
+                    
+                    <div class="flex items-center space-x-6 text-sm text-gray-300">
+                        <div class="flex items-center">
+                            <i class="fas fa-shield-alt mr-2"></i>
+                            SOC 2 Certified
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-users mr-2"></i>
+                            10,000+ Users
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-clock mr-2"></i>
+                            5-Minute Setup
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="relative">
+                    <div class="animate-float">
+                        <div class="bg-white/10 backdrop-blur-lg rounded-2xl p-8 border border-white/20">
+                            <div class="space-y-4">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-3 h-3 bg-green-400 rounded-full"></div>
+                                    <span class="text-green-400 font-medium">All Systems Online</span>
+                                </div>
+                                
+                                <div class="space-y-3">
+                                    <div class="flex justify-between items-center">
+                                        <span class="text-gray-300">GPT-4o</span>
+                                        <span class="text-green-400 text-sm">Active</span>
+                                    </div>
+                                    <div class="flex justify-between items-center">
+                                        <span class="text-gray-300">Claude 4</span>
+                                        <span class="text-green-400 text-sm">Active</span>
+                                    </div>
+                                    <div class="flex justify-between items-center">
+                                        <span class="text-gray-300">Gemini 2.5</span>
+                                        <span class="text-green-400 text-sm">Active</span>
+                                    </div>
+                                    <div class="flex justify-between items-center">
+                                        <span class="text-gray-300">Grok-3</span>
+                                        <span class="text-green-400 text-sm">Active</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="pt-4 border-t border-white/20">
+                                    <div class="text-center">
+                                        <span class="text-2xl font-bold">15+</span>
+                                        <p class="text-gray-300 text-sm">AI Models Ready</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Background Pattern -->
+        <div class="absolute inset-0 opacity-10">
+            <div class="absolute inset-0" style="background-image: radial-gradient(circle at 50% 50%, rgba(14, 165, 233, 0.1) 0%, transparent 50%)"></div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">Every Model. One Click.</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Why settle for a single AI when you can have them all? Compare outputs side-by-side and switch models mid-project with a single click.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <div class="card-hover bg-gradient-to-br from-primary-50 to-secondary-50 p-8 rounded-2xl border border-gray-100">
+                    <div class="text-4xl mb-4 feature-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Intelligent Model Router</h3>
+                    <p class="text-gray-600 mb-4">
+                        Our AI evaluates each request and recommends the best model based on performance, cost, and task suitability.
+                    </p>
+                    <ul class="text-sm text-gray-500 space-y-1">
+                        <li>✓ Real-time performance benchmarks</li>
+                        <li>✓ Cost optimization per 1M tokens</li>
+                        <li>✓ Task-specific model matching</li>
+                    </ul>
+                </div>
+                
+                <!-- Feature 2 -->
+                <div class="card-hover bg-gradient-to-br from-secondary-50 to-primary-50 p-8 rounded-2xl border border-gray-100">
+                    <div class="text-4xl mb-4 feature-icon">
+                        <i class="fas fa-layer-group"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">220+ Professional Templates</h3>
+                    <p class="text-gray-600 mb-4">
+                        From SEO articles to sales pages, every template is built by professional copywriters and tuned for conversion.
+                    </p>
+                    <ul class="text-sm text-gray-500 space-y-1">
+                        <li>✓ Long-form content templates</li>
+                        <li>✓ Social media carousels</li>
+                        <li>✓ Email nurture sequences</li>
+                    </ul>
+                </div>
+                
+                <!-- Feature 3 -->
+                <div class="card-hover bg-gradient-to-br from-primary-50 to-secondary-50 p-8 rounded-2xl border border-gray-100">
+                    <div class="text-4xl mb-4 feature-icon">
+                        <i class="fas fa-magic"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Smart Editing Suite</h3>
+                    <p class="text-gray-600 mb-4">
+                        Reshape text on the fly with AI-powered transformations while preserving your brand voice.
+                    </p>
+                    <ul class="text-sm text-gray-500 space-y-1">
+                        <li>✓ Tone adjustment in 8 presets</li>
+                        <li>✓ 50+ language localization</li>
+                        <li>✓ AI detection humanization</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Templates Preview -->
+    <section id="templates" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">Templates That Actually Work</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Forget blank-page syndrome. Whether you're drafting a 2,000-word SEO article or scripting a LinkedIn carousel, we have a template ready to go.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+                <div class="bg-white p-6 rounded-xl border border-gray-200 card-hover">
+                    <div class="text-2xl mb-3 text-primary-600">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <h4 class="font-semibold text-gray-900 mb-2">SEO Articles</h4>
+                    <p class="text-sm text-gray-600">Long-form content with keyword optimization</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-xl border border-gray-200 card-hover">
+                    <div class="text-2xl mb-3 text-secondary-600">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <h4 class="font-semibold text-gray-900 mb-2">Email Sequences</h4>
+                    <p class="text-sm text-gray-600">Nurture campaigns and cold outreach</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-xl border border-gray-200 card-hover">
+                    <div class="text-2xl mb-3 text-primary-600">
+                        <i class="fas fa-share-alt"></i>
+                    </div>
+                    <h4 class="font-semibold text-gray-900 mb-2">Social Media</h4>
+                    <p class="text-sm text-gray-600">Twitter threads, LinkedIn posts, Instagram</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-xl border border-gray-200 card-hover">
+                    <div class="text-2xl mb-3 text-secondary-600">
+                        <i class="fas fa-video"></i>
+                    </div>
+                    <h4 class="font-semibold text-gray-900 mb-2">YouTube Scripts</h4>
+                    <p class="text-sm text-gray-600">Video outlines and engaging hooks</p>
+                </div>
+            </div>
+            
+            <div class="text-center">
+                <button class="bg-primary-600 hover:bg-primary-700 text-white px-8 py-3 rounded-lg font-semibold transition-colors">
+                    Explore All Templates
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="py-16 bg-primary-600 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                <div>
+                    <div class="text-4xl font-bold mb-2">15+</div>
+                    <div class="text-primary-200">AI Models</div>
+                </div>
+                <div>
+                    <div class="text-4xl font-bold mb-2">220+</div>
+                    <div class="text-primary-200">Templates</div>
+                </div>
+                <div>
+                    <div class="text-4xl font-bold mb-2">10K+</div>
+                    <div class="text-primary-200">Happy Users</div>
+                </div>
+                <div>
+                    <div class="text-4xl font-bold mb-2">50+</div>
+                    <div class="text-primary-200">Languages</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Integrations Section -->
+    <section id="integrations" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">Connect Your Favorite Tools</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    ContentForge integrates seamlessly with the tools you already use. Export your content directly to your preferred platforms.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8 items-center">
+                <!-- Google Workspace -->
+                <div class="bg-gray-50 p-6 rounded-xl border border-gray-200 card-hover text-center">
+                    <div class="text-4xl mb-3 text-blue-600">
+                        <i class="fab fa-google-drive"></i>
+                    </div>
+                    <h4 class="font-semibold text-gray-900 text-sm">Google Drive</h4>
+                </div>
+                
+                <!-- WordPress -->
+                <div class="bg-gray-50 p-6 rounded-xl border border-gray-200 card-hover text-center">
+                    <div class="text-4xl mb-3 text-blue-800">
+                        <i class="fab fa-wordpress"></i>
+                    </div>
+                    <h4 class="font-semibold text-gray-900 text-sm">WordPress</h4>
+                </div>
+                
+                <!-- Webflow -->
+                <div class="bg-gray-50 p-6 rounded-xl border border-gray-200 card-hover text-center">
+                    <div class="text-4xl mb-3 text-purple-600">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h4 class="font-semibold text-gray-900 text-sm">Webflow</h4>
+                </div>
+                
+                <!-- Slack -->
+                <div class="bg-gray-50 p-6 rounded-xl border border-gray-200 card-hover text-center">
+                    <div class="text-4xl mb-3 text-purple-500">
+                        <i class="fab fa-slack"></i>
+                    </div>
+                    <h4 class="font-semibold text-gray-900 text-sm">Slack</h4>
+                </div>
+                
+                <!-- Zapier -->
+                <div class="bg-gray-50 p-6 rounded-xl border border-gray-200 card-hover text-center">
+                    <div class="text-4xl mb-3 text-orange-500">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h4 class="font-semibold text-gray-900 text-sm">Zapier</h4>
+                </div>
+                
+                <!-- Make.com -->
+                <div class="bg-gray-50 p-6 rounded-xl border border-gray-200 card-hover text-center">
+                    <div class="text-4xl mb-3 text-green-600">
+                        <i class="fas fa-cogs"></i>
+                    </div>
+                    <h4 class="font-semibold text-gray-900 text-sm">Make.com</h4>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <p class="text-gray-600 mb-6">Plus 100+ more integrations through Zapier</p>
+                <button class="bg-primary-600 hover:bg-primary-700 text-white px-8 py-3 rounded-lg font-semibold transition-colors">
+                    View All Integrations
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">Trusted by 10,000+ Creators</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    See how ContentForge is transforming content creation for businesses worldwide.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="bg-white p-8 rounded-2xl border border-gray-200 card-hover">
+                    <div class="flex items-center mb-4">
+                        <div class="flex text-yellow-400">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <span class="ml-2 text-gray-600 text-sm">5.0</span>
+                    </div>
+                    <p class="text-gray-700 mb-6 leading-relaxed">
+                        "ContentForge reduced our content creation time by 75%. We used to spend 4 hours per blog post, now we're down to 45 minutes with better quality."
+                    </p>
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-primary-100 rounded-full flex items-center justify-center">
+                            <span class="text-primary-600 font-bold">SM</span>
+                        </div>
+                        <div class="ml-4">
+                            <h4 class="font-semibold text-gray-900">Sarah Mitchell</h4>
+                            <p class="text-gray-600 text-sm">Freelance Copywriter</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 2 -->
+                <div class="bg-white p-8 rounded-2xl border border-gray-200 card-hover">
+                    <div class="flex items-center mb-4">
+                        <div class="flex text-yellow-400">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <span class="ml-2 text-gray-600 text-sm">5.0</span>
+                    </div>
+                    <p class="text-gray-700 mb-6 leading-relaxed">
+                        "The multi-model comparison is a game-changer. I can test the same prompt across different models and pick the best output instantly."
+                    </p>
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-secondary-100 rounded-full flex items-center justify-center">
+                            <span class="text-secondary-600 font-bold">DP</span>
+                        </div>
+                        <div class="ml-4">
+                            <h4 class="font-semibold text-gray-900">Dev Patel</h4>
+                            <p class="text-gray-600 text-sm">Marketing Agency Founder</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 3 -->
+                <div class="bg-white p-8 rounded-2xl border border-gray-200 card-hover">
+                    <div class="flex items-center mb-4">
+                        <div class="flex text-yellow-400">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <span class="ml-2 text-gray-600 text-sm">5.0</span>
+                    </div>
+                    <p class="text-gray-700 mb-6 leading-relaxed">
+                        "The brand voice consistency feature is incredible. All our content now sounds like it came from the same team, even when using different AI models."
+                    </p>
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center">
+                            <span class="text-green-600 font-bold">JC</span>
+                        </div>
+                        <div class="ml-4">
+                            <h4 class="font-semibold text-gray-900">Jennifer Chen</h4>
+                            <p class="text-gray-600 text-sm">Content Director</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Company Logos -->
+            <div class="mt-16 text-center">
+                <p class="text-gray-600 mb-8">Trusted by teams at companies like</p>
+                <div class="flex flex-wrap justify-center items-center gap-8 opacity-60">
+                    <div class="text-2xl font-bold text-gray-400">TechCorp</div>
+                    <div class="text-2xl font-bold text-gray-400">MarketFlow</div>
+                    <div class="text-2xl font-bold text-gray-400">ContentPro</div>
+                    <div class="text-2xl font-bold text-gray-400">BrandBoost</div>
+                    <div class="text-2xl font-bold text-gray-400">GrowthLab</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">Choose Your Plan</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Start free, then upgrade as you grow. All plans include access to 15+ AI models and core features.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+                <!-- Starter Plan -->
+                <div class="bg-gray-50 p-8 rounded-2xl border border-gray-200 card-hover relative">
+                    <div class="text-center mb-8">
+                        <h3 class="text-2xl font-bold text-gray-900 mb-2">Starter</h3>
+                        <div class="text-4xl font-bold text-gray-900 mb-2">$29<span class="text-lg text-gray-600">/mo</span></div>
+                        <p class="text-gray-600">Perfect for individual creators</p>
+                    </div>
+                    
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center text-gray-700">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            15+ AI Models
+                        </li>
+                        <li class="flex items-center text-gray-700">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            50 Templates
+                        </li>
+                        <li class="flex items-center text-gray-700">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            10,000 Words/Month
+                        </li>
+                        <li class="flex items-center text-gray-700">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            Basic Editing Tools
+                        </li>
+                        <li class="flex items-center text-gray-700">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            Email Support
+                        </li>
+                    </ul>
+                    
+                    <button class="w-full bg-gray-200 hover:bg-gray-300 text-gray-800 px-6 py-3 rounded-lg font-semibold transition-colors">
+                        Start Free Trial
+                    </button>
+                </div>
+                
+                <!-- Professional Plan (Popular) -->
+                <div class="bg-gradient-to-br from-primary-50 to-secondary-50 p-8 rounded-2xl border-2 border-primary-300 card-hover relative">
+                    <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-primary-600 text-white px-4 py-1 rounded-full text-sm font-semibold">
+                        MOST POPULAR
+                    </div>
+                    <div class="text-center mb-8">
+                        <h3 class="text-2xl font-bold text-gray-900 mb-2">Professional</h3>
+                        <div class="text-4xl font-bold text-gray-900 mb-2">$79<span class="text-lg text-gray-600">/mo</span></div>
+                        <p class="text-gray-600">Best for growing teams</p>
+                    </div>
+                    
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center text-gray-700">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            Everything in Starter
+                        </li>
+                        <li class="flex items-center text-gray-700">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            220+ Templates
+                        </li>
+                        <li class="flex items-center text-gray-700">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            100,000 Words/Month
+                        </li>
+                        <li class="flex items-center text-gray-700">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            Advanced Editing Tools
+                        </li>
+                        <li class="flex items-center text-gray-700">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            Team Collaboration
+                        </li>
+                        <li class="flex items-center text-gray-700">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            Priority Support
+                        </li>
+                    </ul>
+                    
+                    <button class="w-full bg-primary-600 hover:bg-primary-700 text-white px-6 py-3 rounded-lg font-semibold transition-colors">
+                        Start Free Trial
+                    </button>
+                </div>
+                
+                <!-- Enterprise Plan -->
+                <div class="bg-gray-50 p-8 rounded-2xl border border-gray-200 card-hover relative">
+                    <div class="text-center mb-8">
+                        <h3 class="text-2xl font-bold text-gray-900 mb-2">Enterprise</h3>
+                        <div class="text-4xl font-bold text-gray-900 mb-2">Custom</div>
+                        <p class="text-gray-600">For large organizations</p>
+                    </div>
+                    
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center text-gray-700">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            Everything in Professional
+                        </li>
+                        <li class="flex items-center text-gray-700">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            Unlimited Words
+                        </li>
+                        <li class="flex items-center text-gray-700">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            Custom Templates
+                        </li>
+                        <li class="flex items-center text-gray-700">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            Brand Voice Training
+                        </li>
+                        <li class="flex items-center text-gray-700">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            Dedicated Support
+                        </li>
+                        <li class="flex items-center text-gray-700">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            SOC 2 Compliance
+                        </li>
+                    </ul>
+                    
+                    <button class="w-full bg-gray-200 hover:bg-gray-300 text-gray-800 px-6 py-3 rounded-lg font-semibold transition-colors">
+                        Contact Sales
+                    </button>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <p class="text-gray-600 mb-4">All plans include a 14-day free trial</p>
+                <p class="text-sm text-gray-500">
+                    Need a custom solution? <a href="#" class="text-primary-600 hover:text-primary-700 underline">Contact our sales team</a>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- About/Team Section -->
+    <section id="about" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">Built by Content Creators, for Content Creators</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    We started ContentForge because we were frustrated with juggling multiple AI tools and losing hours to context-switching. Our mission is to make content creation seamless and efficient.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-20">
+                <div class="space-y-6">
+                    <h3 class="text-2xl font-bold text-gray-900">Our Story</h3>
+                    <p class="text-gray-700 leading-relaxed">
+                        Founded in 2023 by a team of former Google and Microsoft engineers, ContentForge was born from a simple observation: content creators were spending more time switching between tools than actually creating content.
+                    </p>
+                    <p class="text-gray-700 leading-relaxed">
+                        We built the first unified AI workspace that brings together multiple language models, professional templates, and smart editing tools in one seamless platform. Today, we're trusted by over 10,000 creators worldwide.
+                    </p>
+                    <div class="flex space-x-6">
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-primary-600">10,000+</div>
+                            <div class="text-sm text-gray-600">Active Users</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-secondary-600">50M+</div>
+                            <div class="text-sm text-gray-600">Words Generated</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-green-600">99.9%</div>
+                            <div class="text-sm text-gray-600">Uptime</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white p-8 rounded-2xl border border-gray-200">
+                    <h3 class="text-2xl font-bold text-gray-900 mb-6">Our Values</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-start space-x-3">
+                            <div class="w-6 h-6 bg-primary-100 rounded-full flex items-center justify-center mt-1">
+                                <i class="fas fa-users text-primary-600 text-xs"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-900">Creator-First</h4>
+                                <p class="text-gray-600 text-sm">Every feature is designed to make creators more productive and creative.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <div class="w-6 h-6 bg-secondary-100 rounded-full flex items-center justify-center mt-1">
+                                <i class="fas fa-shield-alt text-secondary-600 text-xs"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-900">Privacy & Security</h4>
+                                <p class="text-gray-600 text-sm">Your content is yours. We never train on your data and maintain SOC 2 compliance.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <div class="w-6 h-6 bg-green-100 rounded-full flex items-center justify-center mt-1">
+                                <i class="fas fa-rocket text-green-600 text-xs"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-900">Innovation</h4>
+                                <p class="text-gray-600 text-sm">We continuously integrate the latest AI models and features to keep you ahead.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Team Members -->
+            <div class="text-center mb-12">
+                <h3 class="text-3xl font-bold text-gray-900 mb-8">Meet Our Team</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- CEO -->
+                    <div class="text-center">
+                        <div class="w-24 h-24 bg-primary-100 rounded-full mx-auto mb-4 flex items-center justify-center">
+                            <span class="text-2xl font-bold text-primary-600">AD</span>
+                        </div>
+                        <h4 class="text-xl font-bold text-gray-900 mb-2">Alex Davis</h4>
+                        <p class="text-primary-600 font-medium mb-3">CEO & Co-Founder</p>
+                        <p class="text-gray-600 text-sm">Former Google AI Research Lead with 10+ years in ML and content technologies.</p>
+                        <div class="flex justify-center space-x-3 mt-4">
+                            <a href="#" class="text-gray-400 hover:text-primary-600"><i class="fab fa-linkedin"></i></a>
+                            <a href="#" class="text-gray-400 hover:text-primary-600"><i class="fab fa-twitter"></i></a>
+                        </div>
+                    </div>
+                    
+                    <!-- CTO -->
+                    <div class="text-center">
+                        <div class="w-24 h-24 bg-secondary-100 rounded-full mx-auto mb-4 flex items-center justify-center">
+                            <span class="text-2xl font-bold text-secondary-600">MJ</span>
+                        </div>
+                        <h4 class="text-xl font-bold text-gray-900 mb-2">Maria Johnson</h4>
+                        <p class="text-secondary-600 font-medium mb-3">CTO & Co-Founder</p>
+                        <p class="text-gray-600 text-sm">Former Microsoft Principal Engineer specializing in distributed systems and AI infrastructure.</p>
+                        <div class="flex justify-center space-x-3 mt-4">
+                            <a href="#" class="text-gray-400 hover:text-secondary-600"><i class="fab fa-linkedin"></i></a>
+                            <a href="#" class="text-gray-400 hover:text-secondary-600"><i class="fab fa-github"></i></a>
+                        </div>
+                    </div>
+                    
+                    <!-- Head of Product -->
+                    <div class="text-center">
+                        <div class="w-24 h-24 bg-green-100 rounded-full mx-auto mb-4 flex items-center justify-center">
+                            <span class="text-2xl font-bold text-green-600">SL</span>
+                        </div>
+                        <h4 class="text-xl font-bold text-gray-900 mb-2">Sarah Liu</h4>
+                        <p class="text-green-600 font-medium mb-3">Head of Product</p>
+                        <p class="text-gray-600 text-sm">Former HubSpot Product Manager with deep expertise in content marketing and user experience.</p>
+                        <div class="flex justify-center space-x-3 mt-4">
+                            <a href="#" class="text-gray-400 hover:text-green-600"><i class="fab fa-linkedin"></i></a>
+                            <a href="#" class="text-gray-400 hover:text-green-600"><i class="fab fa-twitter"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Careers CTA -->
+            <div class="text-center bg-gradient-to-r from-primary-50 to-secondary-50 p-8 rounded-2xl border border-gray-200">
+                <h3 class="text-2xl font-bold text-gray-900 mb-4">Join Our Mission</h3>
+                <p class="text-gray-600 mb-6 max-w-2xl mx-auto">
+                    We're always looking for talented individuals who share our passion for making content creation more efficient and enjoyable.
+                </p>
+                <button class="bg-primary-600 hover:bg-primary-700 text-white px-6 py-3 rounded-lg font-semibold transition-colors">
+                    View Open Positions
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Case Studies Section -->
+    <section id="case-studies" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">Real Results from Real Customers</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    See how businesses are transforming their content creation process with ContentForge.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Case Study 1 -->
+                <div class="bg-gradient-to-br from-primary-50 to-secondary-50 p-8 rounded-2xl border border-gray-200">
+                    <div class="flex items-center mb-6">
+                        <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mr-4">
+                            <span class="text-xl font-bold text-blue-600">TC</span>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-gray-900">TechCorp Solutions</h3>
+                            <p class="text-gray-600">B2B SaaS Company</p>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-4 mb-6">
+                        <div class="bg-white p-4 rounded-lg">
+                            <h4 class="font-semibold text-gray-900 mb-2">The Challenge</h4>
+                            <p class="text-gray-700 text-sm">TechCorp's marketing team was spending 60+ hours per month creating blog posts, case studies, and email campaigns across multiple tools.</p>
+                        </div>
+                        
+                        <div class="bg-white p-4 rounded-lg">
+                            <h4 class="font-semibold text-gray-900 mb-2">The Solution</h4>
+                            <p class="text-gray-700 text-sm">Implemented ContentForge to consolidate their content workflow and leverage AI-powered templates for consistent brand voice.</p>
+                        </div>
+                        
+                        <div class="bg-white p-4 rounded-lg">
+                            <h4 class="font-semibold text-gray-900 mb-2">The Results</h4>
+                            <ul class="text-gray-700 text-sm space-y-1">
+                                <li>• 75% reduction in content creation time</li>
+                                <li>• 3x increase in content output</li>
+                                <li>• 40% improvement in content engagement</li>
+                                <li>• $50,000+ annual cost savings</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <blockquote class="border-l-4 border-primary-500 pl-4 italic text-gray-700">
+                        "ContentForge transformed our content operations. We're now publishing 3x more content with better quality and consistency."
+                    </blockquote>
+                    <cite class="text-gray-600 text-sm mt-2 block">— Sarah Kim, VP of Marketing at TechCorp</cite>
+                </div>
+                
+                <!-- Case Study 2 -->
+                <div class="bg-gradient-to-br from-secondary-50 to-primary-50 p-8 rounded-2xl border border-gray-200">
+                    <div class="flex items-center mb-6">
+                        <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mr-4">
+                            <span class="text-xl font-bold text-green-600">MF</span>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-gray-900">MarketFlow Agency</h3>
+                            <p class="text-gray-600">Digital Marketing Agency</p>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-4 mb-6">
+                        <div class="bg-white p-4 rounded-lg">
+                            <h4 class="font-semibold text-gray-900 mb-2">The Challenge</h4>
+                            <p class="text-gray-700 text-sm">MarketFlow needed to scale content production for 15+ clients while maintaining unique brand voices and meeting tight deadlines.</p>
+                        </div>
+                        
+                        <div class="bg-white p-4 rounded-lg">
+                            <h4 class="font-semibold text-gray-900 mb-2">The Solution</h4>
+                            <p class="text-gray-700 text-sm">Used ContentForge's brand voice training and multi-model comparison to create personalized content at scale.</p>
+                        </div>
+                        
+                        <div class="bg-white p-4 rounded-lg">
+                            <h4 class="font-semibold text-gray-900 mb-2">The Results</h4>
+                            <ul class="text-gray-700 text-sm space-y-1">
+                                <li>• 5x increase in client capacity</li>
+                                <li>• 90% faster content turnaround</li>
+                                <li>• 25% improvement in client satisfaction</li>
+                                <li>• $200,000+ additional revenue</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <blockquote class="border-l-4 border-secondary-500 pl-4 italic text-gray-700">
+                        "We can now serve 5x more clients without hiring additional writers. The ROI has been incredible."
+                    </blockquote>
+                    <cite class="text-gray-600 text-sm mt-2 block">— David Park, CEO of MarketFlow</cite>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <button class="bg-primary-600 hover:bg-primary-700 text-white px-8 py-3 rounded-lg font-semibold transition-colors">
+                    Read More Success Stories
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="py-20 bg-gray-50">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">Frequently Asked Questions</h2>
+                <p class="text-xl text-gray-600">
+                    Everything you need to know about ContentForge before getting started.
+                </p>
+            </div>
+            
+            <div class="space-y-6">
+                <!-- FAQ Item 1 -->
+                <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
+                    <button class="faq-toggle w-full px-6 py-4 text-left flex justify-between items-center hover:bg-gray-50 transition-colors">
+                        <span class="font-semibold text-gray-900">Which AI models do you support?</span>
+                        <i class="fas fa-chevron-down text-gray-400 transform transition-transform"></i>
+                    </button>
+                    <div class="faq-content px-6 pb-4 hidden">
+                        <p class="text-gray-700">
+                            We support 15+ frontier language models including GPT-4o, Claude 4, Gemini 2.5 Pro, Grok-3, Llama 4, DeepSeek V3, Qwen 2.5, Mistral Large 3, and more. We're constantly adding new models as they become available.
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- FAQ Item 2 -->
+                <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
+                    <button class="faq-toggle w-full px-6 py-4 text-left flex justify-between items-center hover:bg-gray-50 transition-colors">
+                        <span class="font-semibold text-gray-900">How does the pricing work?</span>
+                        <i class="fas fa-chevron-down text-gray-400 transform transition-transform"></i>
+                    </button>
+                    <div class="faq-content px-6 pb-4 hidden">
+                        <p class="text-gray-700">
+                            Our pricing is based on monthly subscription tiers. The Starter plan at $29/month includes 10,000 words, the Professional plan at $79/month includes 100,000 words, and Enterprise plans offer unlimited usage with custom pricing.
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- FAQ Item 3 -->
+                <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
+                    <button class="faq-toggle w-full px-6 py-4 text-left flex justify-between items-center hover:bg-gray-50 transition-colors">
+                        <span class="font-semibold text-gray-900">Can I use ContentForge for commercial projects?</span>
+                        <i class="fas fa-chevron-down text-gray-400 transform transition-transform"></i>
+                    </button>
+                    <div class="faq-content px-6 pb-4 hidden">
+                        <p class="text-gray-700">
+                            Absolutely! All content generated with ContentForge is yours to use for commercial purposes. We don't claim any ownership over your generated content, and you're free to use it however you wish.
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- FAQ Item 4 -->
+                <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
+                    <button class="faq-toggle w-full px-6 py-4 text-left flex justify-between items-center hover:bg-gray-50 transition-colors">
+                        <span class="font-semibold text-gray-900">How do you ensure data privacy and security?</span>
+                        <i class="fas fa-chevron-down text-gray-400 transform transition-transform"></i>
+                    </button>
+                    <div class="faq-content px-6 pb-4 hidden">
+                        <p class="text-gray-700">
+                            We take security seriously with SOC 2 Type II certification, GDPR compliance, end-to-end encryption, and zero data retention options. We never train models on your content, and you can choose data residency in the US or EU.
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- FAQ Item 5 -->
+                <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
+                    <button class="faq-toggle w-full px-6 py-4 text-left flex justify-between items-center hover:bg-gray-50 transition-colors">
+                        <span class="font-semibold text-gray-900">Can I cancel my subscription at any time?</span>
+                        <i class="fas fa-chevron-down text-gray-400 transform transition-transform"></i>
+                    </button>
+                    <div class="faq-content px-6 pb-4 hidden">
+                        <p class="text-gray-700">
+                            Yes, you can cancel your subscription at any time from your account settings. Your subscription will remain active until the end of your current billing period, and you won't be charged for subsequent periods.
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- FAQ Item 6 -->
+                <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
+                    <button class="faq-toggle w-full px-6 py-4 text-left flex justify-between items-center hover:bg-gray-50 transition-colors">
+                        <span class="font-semibold text-gray-900">Do you offer API access?</span>
+                        <i class="fas fa-chevron-down text-gray-400 transform transition-transform"></i>
+                    </button>
+                    <div class="faq-content px-6 pb-4 hidden">
+                        <p class="text-gray-700">
+                            Yes! We offer a comprehensive REST API for all plans. The API documentation is available at api.contentforge.ai, and you can generate API keys from your account dashboard.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <p class="text-gray-600 mb-6">Still have questions?</p>
+                <button class="bg-primary-600 hover:bg-primary-700 text-white px-8 py-3 rounded-lg font-semibold transition-colors">
+                    Contact Support
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comparison Section -->
+    <section id="comparison" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">How We Compare</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    See why ContentForge is the superior choice for unified AI content creation.
+                </p>
+            </div>
+            
+            <!-- Comparison Table -->
+            <div class="bg-gray-50 rounded-2xl border border-gray-200 overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead class="bg-gray-100">
+                            <tr>
+                                <th class="px-6 py-4 text-left font-semibold text-gray-900">Feature</th>
+                                <th class="px-6 py-4 text-center font-semibold text-primary-600">ContentForge</th>
+                                <th class="px-6 py-4 text-center font-semibold text-gray-600">ChatGPT Plus</th>
+                                <th class="px-6 py-4 text-center font-semibold text-gray-600">Jasper AI</th>
+                                <th class="px-6 py-4 text-center font-semibold text-gray-600">Copy.ai</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-200">
+                            <tr>
+                                <td class="px-6 py-4 font-medium text-gray-900">Number of AI Models</td>
+                                <td class="px-6 py-4 text-center">
+                                    <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-semibold">15+</span>
+                                </td>
+                                <td class="px-6 py-4 text-center text-gray-500">1</td>
+                                <td class="px-6 py-4 text-center text-gray-500">1</td>
+                                <td class="px-6 py-4 text-center text-gray-500">1</td>
+                            </tr>
+                            <tr class="bg-white">
+                                <td class="px-6 py-4 font-medium text-gray-900">Professional Templates</td>
+                                <td class="px-6 py-4 text-center">
+                                    <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-semibold">220+</span>
+                                </td>
+                                <td class="px-6 py-4 text-center text-gray-500">❌</td>
+                                <td class="px-6 py-4 text-center text-gray-500">50+</td>
+                                <td class="px-6 py-4 text-center text-gray-500">90+</td>
+                            </tr>
+                            <tr>
+                                <td class="px-6 py-4 font-medium text-gray-900">Multi-Model Comparison</td>
+                                <td class="px-6 py-4 text-center">
+                                    <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-semibold">✓</span>
+                                </td>
+                                <td class="px-6 py-4 text-center text-gray-500">❌</td>
+                                <td class="px-6 py-4 text-center text-gray-500">❌</td>
+                                <td class="px-6 py-4 text-center text-gray-500">❌</td>
+                            </tr>
+                            <tr class="bg-white">
+                                <td class="px-6 py-4 font-medium text-gray-900">Brand Voice Training</td>
+                                <td class="px-6 py-4 text-center">
+                                    <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-semibold">✓</span>
+                                </td>
+                                <td class="px-6 py-4 text-center text-gray-500">❌</td>
+                                <td class="px-6 py-4 text-center text-gray-500">✓</td>
+                                <td class="px-6 py-4 text-center text-gray-500">✓</td>
+                            </tr>
+                            <tr>
+                                <td class="px-6 py-4 font-medium text-gray-900">Team Collaboration</td>
+                                <td class="px-6 py-4 text-center">
+                                    <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-semibold">✓</span>
+                                </td>
+                                <td class="px-6 py-4 text-center text-gray-500">❌</span></td>
+                                <td class="px-6 py-4 text-center text-gray-500">✓</td>
+                                <td class="px-6 py-4 text-center text-gray-500">✓</td>
+                            </tr>
+                            <tr class="bg-white">
+                                <td class="px-6 py-4 font-medium text-gray-900">Advanced Editing Tools</td>
+                                <td class="px-6 py-4 text-center">
+                                    <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-semibold">✓</span>
+                                </td>
+                                <td class="px-6 py-4 text-center text-gray-500">❌</td>
+                                <td class="px-6 py-4 text-center text-gray-500">✓</td>
+                                <td class="px-6 py-4 text-center text-gray-500">✓</td>
+                            </tr>
+                            <tr>
+                                <td class="px-6 py-4 font-medium text-gray-900">API Access</td>
+                                <td class="px-6 py-4 text-center">
+                                    <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-semibold">✓</span>
+                                </td>
+                                <td class="px-6 py-4 text-center text-gray-500">✓</td>
+                                <td class="px-6 py-4 text-center text-gray-500">✓</td>
+                                <td class="px-6 py-4 text-center text-gray-500">✓</td>
+                            </tr>
+                            <tr class="bg-white">
+                                <td class="px-6 py-4 font-medium text-gray-900">SOC 2 Compliance</td>
+                                <td class="px-6 py-4 text-center">
+                                    <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-semibold">✓</span>
+                                </td>
+                                <td class="px-6 py-4 text-center text-gray-500">❌</td>
+                                <td class="px-6 py-4 text-center text-gray-500">✓</td>
+                                <td class="px-6 py-4 text-center text-gray-500">✓</td>
+                            </tr>
+                            <tr>
+                                <td class="px-6 py-4 font-medium text-gray-900">Starting Price</td>
+                                <td class="px-6 py-4 text-center">
+                                    <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-semibold">$29/mo</span>
+                                </td>
+                                <td class="px-6 py-4 text-center text-gray-500">$20/mo</td>
+                                <td class="px-6 py-4 text-center text-gray-500">$49/mo</td>
+                                <td class="px-6 py-4 text-center text-gray-500">$36/mo</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <div class="mt-12 text-center">
+                <h3 class="text-2xl font-bold text-gray-900 mb-4">Why Choose ContentForge?</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-8">
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-primary-100 rounded-full mx-auto mb-4 flex items-center justify-center">
+                            <i class="fas fa-trophy text-primary-600 text-2xl"></i>
+                        </div>
+                        <h4 class="font-semibold text-gray-900 mb-2">Most Models</h4>
+                        <p class="text-gray-600 text-sm">Access to 15+ frontier AI models vs. just 1 with competitors</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-secondary-100 rounded-full mx-auto mb-4 flex items-center justify-center">
+                            <i class="fas fa-balance-scale text-secondary-600 text-2xl"></i>
+                        </div>
+                        <h4 class="font-semibold text-gray-900 mb-2">Best Value</h4>
+                        <p class="text-gray-600 text-sm">More features and models at a competitive price point</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-green-100 rounded-full mx-auto mb-4 flex items-center justify-center">
+                            <i class="fas fa-shield-alt text-green-600 text-2xl"></i>
+                        </div>
+                        <h4 class="font-semibold text-gray-900 mb-2">Enterprise Ready</h4>
+                        <p class="text-gray-600 text-sm">SOC 2 compliance and advanced security features</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <button class="bg-primary-600 hover:bg-primary-700 text-white px-8 py-3 rounded-lg font-semibold transition-colors">
+                    Start Your Free Trial
+                </button>
+                <p class="text-gray-600 text-sm mt-4">No credit card required • 14-day free trial</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog/Resources Section -->
+    <section class="py-20 bg-gray-900 text-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-4xl font-bold mb-6">Ready to Create Smarter?</h2>
+            <p class="text-xl text-gray-300 mb-8">
+                Join over 10,000 marketers, agencies, and creators who refuse to waste time on tool tetris. Start your free trial today.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button class="bg-secondary-500 hover:bg-secondary-600 text-gray-900 px-8 py-4 rounded-lg font-semibold text-lg transition-colors">
+                    Start Free Trial
+                </button>
+                <button class="border-2 border-white text-white hover:bg-white hover:text-gray-900 px-8 py-4 rounded-lg font-semibold text-lg transition-colors">
+                    Schedule Demo
+                </button>
+            </div>
+            <p class="text-gray-400 text-sm mt-6">No credit card required • 5-minute setup • SOC 2 certified</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold gradient-text mb-4">ContentForge</h3>
+                    <p class="text-gray-400 mb-4">The unified AI content workspace for modern creators.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Product</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white">Features</a></li>
+                        <li><a href="#" class="hover:text-white">Templates</a></li>
+                        <li><a href="#" class="hover:text-white">Pricing</a></li>
+                        <li><a href="#" class="hover:text-white">API</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Company</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white">About</a></li>
+                        <li><a href="#" class="hover:text-white">Blog</a></li>
+                        <li><a href="#" class="hover:text-white">Careers</a></li>
+                        <li><a href="#" class="hover:text-white">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Security</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white">Privacy Policy</a></li>
+                        <li><a href="#" class="hover:text-white">Terms of Service</a></li>
+                        <li><a href="#" class="hover:text-white">SOC 2</a></li>
+                        <li><a href="#" class="hover:text-white">GDPR</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 ContentForge. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
